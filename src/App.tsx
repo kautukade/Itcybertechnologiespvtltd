@@ -10,6 +10,9 @@ import { Guard } from "./admin/Guard";
 
 /* ── public pages (lazy) ── */
 const Home = React.lazy(() => import("./pages/Home"));
+const ResearchIndex = React.lazy(() => import("./pages/Research").then(m => ({ default: m.ResearchIndex })));
+const ResearchDetail = React.lazy(() => import("./pages/Research").then(m => ({ default: m.ResearchDetail })));
+const Collaborate = React.lazy(() => import("./pages/Research").then(m => ({ default: m.Collaborate })));
 const Services = React.lazy(() => import("./pages/Services"));
 const Agents = React.lazy(() => import("./pages/Agents"));
 const Automations = React.lazy(() => import("./pages/Automations"));
@@ -118,7 +121,7 @@ function MetaBridge() {
       applyPageMeta({ title: "ITCYBER Admin", description: "Restricted area", path: pathname, robots: "noindex, nofollow" });
       return;
     }
-    const pageOwnsMeta = pathname === "/" || pathname === "/web-development" || pathname === "/app-development" || pathname === "/careers" || pathname === "/contact" || pathname === "/resources" || pathname.startsWith("/resources/");
+    const pageOwnsMeta = pathname === "/" || pathname === "/research" || pathname.startsWith("/research/") || pathname === "/collaborate" || pathname === "/web-development" || pathname === "/app-development" || pathname === "/careers" || pathname === "/contact" || pathname === "/resources" || pathname.startsWith("/resources/");
     if (pageOwnsMeta) return;
     let entry = META[pathname];
     if (!entry && pathname.startsWith("/solutions/")) {
@@ -150,6 +153,9 @@ function PageShell() {
         <Suspense fallback={<PageFallback />}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
+            <Route path="/research" element={<ResearchIndex />} />
+            <Route path="/research/:slug" element={<ResearchDetail />} />
+            <Route path="/collaborate" element={<Collaborate />} />
             <Route path="/services" element={<Services />} />
             <Route path="/ai-agents" element={<Agents />} />
             <Route path="/automations" element={<Automations />} />

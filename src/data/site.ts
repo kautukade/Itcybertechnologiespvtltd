@@ -48,9 +48,9 @@ export const site: SiteConfig = {
   legalName: "ITCYBER TECHNOLOGIES PVT LTD",
   domain: "https://www.itcyber.in",
   legacyDomain: "https://www.itcyber.dev",
-  tagline: "AI agents, automation and business software — engineered around your systems.",
+  tagline: "Engineering intelligence. Building the future.",
   description:
-    "ITCYBER designs and deploys custom AI agents, intelligent automation systems, business software and AI-powered digital infrastructure for businesses.",
+    "ITCYBER develops enterprise software and explores applied AI, healthcare technology and responsible digital engineering.",
 
   contact: {
     email: env.VITE_COMPANY_EMAIL ?? "",
@@ -71,9 +71,9 @@ export const site: SiteConfig = {
 
   announcement: {
     show: true,
-    text: "AI agents that work with your existing business systems",
-    cta: "Explore AI Agents",
-    to: "/ai-agents",
+    text: "Explore our active research and engineering initiatives",
+    cta: "Discover R&D",
+    to: "/research",
   },
 
   cta: {
@@ -90,7 +90,8 @@ export const site: SiteConfig = {
 export const nav = {
   primary: [
     { label: "Services", to: "/services", mega: "services" },
-    { label: "AI Agents", to: "/ai-agents" },
+    { label: "R&D", to: "/research" },
+    { label: "Collaborate", to: "/collaborate" },
     { label: "Solutions", to: "/solutions", mega: "solutions" },
     { label: "Work", to: "/work" },
     { label: "Company", to: "/about", mega: "company" },
