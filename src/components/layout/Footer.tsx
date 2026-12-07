@@ -20,6 +20,8 @@ const cols: { title: string; links: { label: string; to: string }[] }[] = [
     title: "Company",
     links: [
       { label: "About", to: "/about" },
+      { label: "Research & Innovation", to: "/research" },
+      { label: "Collaborate", to: "/collaborate" },
       { label: "Work", to: "/work" },
       { label: "Careers", to: "/careers" },
       { label: "Contact", to: "/contact" },
@@ -82,8 +84,7 @@ export default function Footer() {
               <Logo />
             </Link>
             <p className="mt-4 text-[0.92rem] leading-relaxed text-ink-300">
-              Custom websites, web applications, business software, mobile apps, AI systems and
-              automation — engineered as connected digital products.
+              Applied AI research, healthcare technology and enterprise software — engineering responsible digital systems.
             </p>
             <ul className="mt-6 space-y-2.5 text-[0.88rem]">
               {hasEmail(cfg) && (
