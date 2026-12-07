@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { MaskLines, Reveal, Scramble, useReducedMotion } from "../lib/motion";
+import { Reveal, useReducedMotion } from "../lib/motion";
 import { cn } from "../lib/utils";
 import { site } from "../data/site";
 import {
@@ -11,13 +11,12 @@ import {
 import { Button, Section, SectionHead, Badge, IconTile, Tabs, CtaBand } from "../components/ui";
 import {
   IconArrow, IconArrowUpRight, IconAgent, IconFlow, IconCode, IconPlug, IconShield,
-  IconCheck, IconCompass, IconBlueprint, IconRoute, IconLayers, IconGrowth, IconSpark, IconPulse,
+  IconCheck, IconCompass, IconBlueprint, IconRoute, IconLayers, IconGrowth, IconPulse,
   IconGlobe, IconDevice,
 } from "../components/icons";
 import HeroVisual from "../components/sections/HeroVisual";
 import EcosystemVisual from "../components/sections/EcosystemVisual";
-import { usePageMeta, orgSchema } from "../lib/seo";
-import { useSiteSettings } from "../lib/cms";
+import { EnterpriseHero, ResearchPreview } from "./Research";
 import { usePublishedAgents, usePublishedIndustries, usePublishedResourcePreviews, usePublishedServiceCategories, type ResourcePreview } from "../lib/catalog";
 import WorkflowRunner from "../components/workflows/WorkflowRunner";
 import OpsDashboard from "../components/workflows/OpsDashboard";
@@ -25,102 +24,6 @@ import AgentMicroDemo from "../components/sections/AgentMicroDemo";
 import { WhatWeBuild, FullStackSection, Lifecycle, SolutionArchitectures } from "../components/sections/BuildSections";
 
 /* ---------------------------------- HERO ----------------------------------- */
-
-function Hero() {
-  const settings = useSiteSettings();
-  const hp = (settings._homepage ?? {}) as { sub?: string; cta?: string };
-  usePageMeta({
-    title: "ITCYBER — AI Agents, Business Automation & Custom Software",
-    description: site.description,
-    path: "/",
-    schema: orgSchema,
-  });
-  return (
-    <section className="relative bg-ink-950 text-ink-100 overflow-hidden noise">
-      <div className="absolute inset-0 grid-bg" aria-hidden />
-      <div className="absolute inset-0" style={{ background: "radial-gradient(58rem 34rem at 78% 18%, rgba(62,123,255,.14), transparent 60%)" }} aria-hidden />
-      <div className="absolute inset-0" style={{ background: "radial-gradient(40rem 28rem at 8% 90%, rgba(86,217,255,.07), transparent 60%)" }} aria-hidden />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-500/60 to-transparent" aria-hidden />
-
-      <div className="relative wrap pt-[clamp(2.5rem,5vw,4.5rem)] pb-[clamp(3rem,6vw,5rem)] lg:min-h-[calc(100svh-8.5rem)] lg:max-h-[1060px] lg:flex lg:flex-col lg:justify-center">
-        <div className="grid lg:grid-cols-[1.02fr_1fr] gap-x-12 gap-y-10 items-center">
-          <div>
-            <Reveal>
-              <p className="eyebrow text-cyan-ic flex items-center gap-3">
-                <span className="h-px w-8 bg-cyan-ic/60" aria-hidden />
-                <Scramble text="AI OPERATIONS · BUILT IN INDIA" />
-              </p>
-            </Reveal>
-            <h1 className="font-display font-bold tracking-tight text-white mt-5 text-[clamp(2.3rem,5.6vw,4.3rem)] leading-[1.03]">
-              <MaskLines
-                lines={[
-                  <>Built for businesses</>,
-                  <>ready to operate</>,
-                  <span key="accent" className="relative inline-block">
-                    with&nbsp;AI<span className="text-brand-400">.</span>
-                    <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 220 10" fill="none" aria-hidden>
-                      <path d="M3 7c60-5 150-5 214-2" stroke="#56D9FF" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
-                    </svg>
-                  </span>,
-                ]}
-              />
-            </h1>
-            <Reveal delay={0.25}>
-              <p className="mt-6 max-w-xl text-[clamp(1rem,1.5vw,1.15rem)] leading-relaxed text-ink-200">
-                {hp.sub ?? (
-                <>ITCYBER designs and develops <strong className="text-white font-semibold">custom software</strong>,{" "}
-                <strong className="text-white font-semibold">intelligent web applications</strong>,{" "}
-                <strong className="text-white font-semibold">business websites</strong>, mobile-ready platforms,{" "}
-                <strong className="text-white font-semibold">AI agents</strong> and automated workflows —
-                connecting everything into one scalable digital system.</>
-                )}
-              </p>
-            </Reveal>
-            <Reveal delay={0.35}>
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <Button to="/contact" size="lg" arrow>{hp.cta ?? "Discuss Your Project"}</Button>
-                <Button to="/solutions" variant="ghost" size="lg">Explore Our Solutions</Button>
-              </div>
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <Link to="/#build" className="group inline-flex items-center gap-2 font-mono text-[0.74rem] uppercase tracking-[0.16em] text-ink-300 hover:text-cyan-ic transition-colors">
-                  <IconSpark size={14} className="text-cyan-ic" />
-                  See what we build
-                  <span className="h-px w-6 bg-current transition-all duration-300 group-hover:w-10" aria-hidden />
-                </Link>
-                <Link to="/#demo" className="group inline-flex items-center gap-2 font-mono text-[0.74rem] uppercase tracking-[0.16em] text-ink-300 hover:text-cyan-ic transition-colors">
-                  <IconPulse size={14} className="text-brand-400" />
-                  Watch a workflow run
-                  <span className="h-px w-6 bg-current transition-all duration-300 group-hover:w-10" aria-hidden />
-                </Link>
-              </div>
-            </Reveal>
-            <Reveal delay={0.45}>
-              <dl className="mt-10 grid grid-cols-3 gap-4 max-w-md">
-                {[
-                  { v: "Seconds", k: "lead response, by design" },
-                  { v: "24×7", k: "agents working your systems" },
-                  { v: "1 team", k: "AI + automation + software" },
-                ].map((s) => (
-                  <div key={s.k} className="border-l border-ink-600 pl-3">
-                    <dt className="sr-only">{s.k}</dt>
-                    <dd className="font-display font-bold text-white text-[clamp(1.15rem,2vw,1.5rem)]">{s.v}</dd>
-                    <dd className="text-[0.72rem] text-ink-300 mt-0.5 leading-snug">{s.k}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.2} y={34} className="relative">
-            <HeroVisual />
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------- TRUST ----------------------------------- */
 
 function TrustStrip() {
   return (
@@ -909,7 +812,8 @@ export default function Home() {
   const homeServiceCategories = usePublishedServiceCategories();
   return (
     <>
-      <Hero />
+      <EnterpriseHero />
+      <ResearchPreview />
       <TrustStrip />
       <ProblemSolution />
       <Capabilities categories={homeServiceCategories} agents={homeAgents} />
