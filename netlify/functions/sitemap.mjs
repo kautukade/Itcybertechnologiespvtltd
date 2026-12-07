@@ -1,7 +1,7 @@
 const SITE_URL = "https://www.itcyber.in";
 
 const CORE_PATHS = [
-  "/", "/services", "/ai-agents", "/automations", "/custom-software",
+  "/", "/products", "/research", "/collaborate", "/research/caresense-ai", "/research/saviora-ai-benchmark", "/research/saviora-health", "/research/leadhunter-ai", "/research/milvayo", "/research/intentx-ai", "/solutions/hospitality", "/services", "/ai-agents", "/automations", "/custom-software",
   "/web-development", "/app-development", "/solutions", "/work", "/about",
   "/careers", "/contact", "/resources", "/privacy-policy", "/terms-of-service",
   "/cookie-policy",
