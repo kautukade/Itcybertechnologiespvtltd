@@ -210,14 +210,7 @@ export const IconChevron = (p: P) => (
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="currentColor" className="text-ink-800" />
-        <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#1d2c4d" />
-        <path d="M18 20v24" stroke="#3E7BFF" strokeWidth="6" strokeLinecap="round" />
-        <circle cx="18" cy="17" r="3.4" fill="#56D9FF" />
-        <path d="M34 44V20l12 24V20" fill="none" stroke="#E8EEF9" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="46" cy="46" r="3.4" fill="#3DDC97" />
-      </svg>
+      <img src="/favicon.svg" width="34" height="34" alt="ITCYBER official logo" className="shrink-0 rounded-md object-contain" />
       {!compact && (
         <span className="font-display font-bold text-[1.05rem] tracking-tight text-white leading-none">
           ITCYBER<span className="text-brand-400">.</span>
