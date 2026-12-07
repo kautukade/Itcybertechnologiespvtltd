@@ -161,7 +161,9 @@ const EMPTY_BRIEF = {
 
 function ProjectBrief() {
   const cfg = useSiteConfig();
-  const [form, setForm] = useState(EMPTY_BRIEF);
+  const [params] = useSearchParams();
+  const collaboration = params.get("interest") === "Research collaboration";
+  const [form, setForm] = useState(() => collaboration ? { ...EMPTY_BRIEF, message: ["Research collaboration enquiry", "Role: " + (params.get("role") ?? "General collaborator").slice(0, 120), "Initiative: " + (params.get("project") ?? "Open to discussion").slice(0, 120), "", "Relevant expertise and collaboration proposal: "].join("\n") } : EMPTY_BRIEF);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [errMsg, setErrMsg] = useState("");
@@ -198,6 +200,7 @@ function ProjectBrief() {
   return (
     <Reveal delay={0.1}>
       <form onSubmit={submit} noValidate className="bg-white hairline-light clip-corner p-6 sm:p-8 grid sm:grid-cols-2 gap-5">
+        {collaboration && <div className="sm:col-span-2 rounded-lg bg-brand-500/10 p-4 text-ink-900"><p className="font-display font-bold">Research collaboration enquiry</p><p className="mt-1 text-sm">Add your expertise and proposed contribution to the message below. Please do not share patient records or confidential research data.</p></div>}
         <Field label="Name *" name="b-name" tone="paper" error={errors.full_name}>
           <TextInput id="b-name" tone="paper" error={!!errors.full_name} value={form.full_name} onChange={set("full_name")} placeholder="Your name" autoComplete="name" />
         </Field>
