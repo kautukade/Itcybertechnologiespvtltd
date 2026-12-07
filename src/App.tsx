@@ -1,33 +1,33 @@
 import React, { Suspense, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import Navbar from "./components/layout/Navbar";
-import Footer from "./components/layout/Footer";
+import { EnterpriseNav, EnterpriseFooter } from "./pages/Enterprise";
 import { ScrollToTop, ScrollProgress, WhatsAppFloat, CursorGlow } from "./components/layout/Chrome";
 import { site } from "./data/site";
 import { applyPageMeta, orgSchema } from "./lib/seo";
 import { Guard } from "./admin/Guard";
 
 /* ── public pages (lazy) ── */
-const Home = React.lazy(() => import("./pages/Home"));
+const Home = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewHome })));
 const ResearchIndex = React.lazy(() => import("./pages/Research").then(m => ({ default: m.ResearchIndex })));
 const ResearchDetail = React.lazy(() => import("./pages/Research").then(m => ({ default: m.ResearchDetail })));
+const Products = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewProducts })));
 const Collaborate = React.lazy(() => import("./pages/Research").then(m => ({ default: m.Collaborate })));
-const Services = React.lazy(() => import("./pages/Services"));
-const Agents = React.lazy(() => import("./pages/Agents"));
-const Automations = React.lazy(() => import("./pages/Automations"));
-const Software = React.lazy(() => import("./pages/Software"));
-const WebDevelopment = React.lazy(() => import("./pages/WebDevelopment"));
-const AppDevelopment = React.lazy(() => import("./pages/AppDevelopment"));
-const SolutionsIndex = React.lazy(() => import("./pages/Solutions"));
-const Work = React.lazy(() => import("./pages/Work"));
-const About = React.lazy(() => import("./pages/About"));
+const Services = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewServices })));
+const Agents = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewServices })));
+const Automations = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewServices })));
+const Software = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewServices })));
+const WebDevelopment = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewServices })));
+const AppDevelopment = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewServices })));
+const SolutionsIndex = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewSolutions })));
+const Work = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewWork })));
+const About = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewAbout })));
 const Careers = React.lazy(() => import("./pages/Careers"));
 const Contact = React.lazy(() => import("./pages/Contact"));
 const Resources = React.lazy(() => import("./pages/Resources"));
 const Legal = React.lazy(() => import("./pages/Legal"));
 const NotFound = React.lazy(() => import("./pages/NotFound"));
-const Industry = React.lazy(() => import("./pages/Solutions").then((m) => ({ default: m.IndustryPage })));
+const Industry = React.lazy(() => import("./pages/Enterprise").then(m => ({ default: m.NewSolutions })));
 
 /* ── admin (lazy, separate chunks — never referenced from public nav/footer/sitemap) ── */
 const AdminLogin = React.lazy(() => import("./admin/Login"));
@@ -121,7 +121,7 @@ function MetaBridge() {
       applyPageMeta({ title: "ITCYBER Admin", description: "Restricted area", path: pathname, robots: "noindex, nofollow" });
       return;
     }
-    const pageOwnsMeta = pathname === "/" || pathname === "/research" || pathname.startsWith("/research/") || pathname === "/collaborate" || pathname === "/web-development" || pathname === "/app-development" || pathname === "/careers" || pathname === "/contact" || pathname === "/resources" || pathname.startsWith("/resources/");
+    const pageOwnsMeta = pathname === "/" || pathname === "/products" || pathname === "/services" || pathname === "/ai-agents" || pathname === "/automations" || pathname === "/custom-software" || pathname === "/solutions" || pathname.startsWith("/solutions/") || pathname === "/work" || pathname === "/about" || pathname === "/research" || pathname.startsWith("/research/") || pathname === "/collaborate" || pathname === "/web-development" || pathname === "/app-development" || pathname === "/careers" || pathname === "/contact" || pathname === "/resources" || pathname.startsWith("/resources/");
     if (pageOwnsMeta) return;
     let entry = META[pathname];
     if (!entry && pathname.startsWith("/solutions/")) {
@@ -140,9 +140,9 @@ function PageShell() {
   const mainRef = useRef<HTMLElement>(null);
 
   return (
-    <div className="relative z-[2] bg-ink-950">
+    <div className="v2-site relative z-[2]">
       <ScrollToTop />
-      <Navbar />
+      <EnterpriseNav />
       <motion.main
         ref={mainRef}
         key={location.pathname}
@@ -154,6 +154,7 @@ function PageShell() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/research" element={<ResearchIndex />} />
+            <Route path="/products" element={<Products />} />
             <Route path="/research/:slug" element={<ResearchDetail />} />
             <Route path="/collaborate" element={<Collaborate />} />
             <Route path="/services" element={<Services />} />
@@ -177,7 +178,7 @@ function PageShell() {
           </Routes>
         </Suspense>
       </motion.main>
-      <Footer />
+      <EnterpriseFooter />
       <WhatsAppFloat />
     </div>
   );
